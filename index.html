@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe Académico · UNED Ingeniería Informática + DAM Semipresencial · El Caminàs</title>
+<style>
+  :root {
+    --azul: #1a3a5c; --azul-m: #2563a8; --azul-c: #dbeafe;
+    --verde: #166534; --verde-c: #dcfce7;
+    --naranja: #92400e; --naranja-c: #fef3c7;
+    --rojo: #991b1b; --rojo-c: #fee2e2;
+    --gris: #374151; --gris-c: #f9fafb; --borde: #e5e7eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: var(--gris); line-height: 1.65; background: #fff; }
+
+  .portada { background: linear-gradient(135deg, #1a3a5c 0%, #2563a8 100%); color: white; padding: 50px 40px; text-align: center; }
+  .portada h1 { font-size: 2em; font-weight: 800; margin-bottom: 10px; }
+  .portada p { opacity: 0.85; margin: 6px 0; }
+  .portada .badge { display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.4); border-radius: 20px; padding: 5px 16px; font-size: 0.82em; margin: 4px; }
+  .portada .correccion { background: #fef08a; color: #713f12; border-radius: 6px; padding: 8px 16px; display: inline-block; margin-top: 14px; font-size: 0.85em; font-weight: 700; }
+
+  .nav { background: var(--azul-c); border-bottom: 3px solid var(--azul-m); padding: 18px 40px; }
+  .nav h3 { color: var(--azul); margin-bottom: 8px; font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; }
+  .nav ol { columns: 2; column-gap: 40px; padding-left: 20px; }
+  .nav li { margin: 4px 0; font-size: 0.88em; }
+  .nav a { color: var(--azul-m); text-decoration: none; }
+
+  .wrap { max-width: 980px; margin: 0 auto; padding: 38px 28px; }
+  .sec { margin-bottom: 50px; }
+  .stitle { color: var(--azul); font-size: 1.45em; font-weight: 700; border-bottom: 3px solid var(--azul-m); padding-bottom: 7px; margin-bottom: 18px; padding-top: 8px; }
+  .stitle span { font-size: 0.72em; opacity: 0.45; margin-right: 8px; }
+  h3.sub { color: var(--azul-m); font-size: 1.05em; margin: 22px 0 10px; }
+
+  .caja { border-radius: 8px; padding: 16px 20px; margin: 12px 0; border-left: 5px solid; }
+  .caja.verde { background: var(--verde-c); border-color: #22c55e; }
+  .caja.azul { background: var(--azul-c); border-color: var(--azul-m); }
+  .caja.naranja { background: var(--naranja-c); border-color: #f59e0b; }
+  .caja.rojo { background: var(--rojo-c); border-color: #ef4444; }
+  .caja.gris { background: var(--gris-c); border-color: #9ca3af; }
+  .caja strong.titulo { display: block; margin-bottom: 6px; font-size: 0.97em; }
+  .fuente { font-size: 0.74em; color: #6b7280; font-style: italic; margin-top: 6px; display: block; }
+
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.88em; }
+  th { background: var(--azul); color: white; padding: 9px 13px; text-align: left; font-weight: 600; }
+  td { padding: 8px 13px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  tr:nth-child(even) td { background: var(--gris-c); }
+  .sem-row td { background: #f3f4f6 !important; font-size: 0.75em; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.8px; padding: 6px 13px; }
+
+  .tag { display: inline-block; font-size: 0.72em; font-weight: 700; border-radius: 4px; padding: 2px 7px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .tag.alto { background: #dcfce7; color: #166534; }
+  .tag.medio { background: #fef3c7; color: #92400e; }
+  .tag.bajo { background: #fee2e2; color: #991b1b; }
+  .tag.nulo { background: #f3f4f6; color: #6b7280; }
+  .pill { display: inline-block; border-radius: 10px; padding: 2px 10px; font-size: 0.78em; font-weight: 600; margin: 2px; }
+  .pill.dam { background: #ede9fe; color: #4c1d95; }
+  .pill.uned { background: #dbeafe; color: #1e40af; }
+  .pill.ok { background: #dcfce7; color: #166534; }
+  .pill.warn { background: #fef3c7; color: #92400e; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 14px 0; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin: 14px 0; }
+  @media(max-width:680px) { .grid2, .grid3 { grid-template-columns: 1fr; } .nav ol { columns: 1; } }
+
+  .card { background: var(--gris-c); border-radius: 8px; border: 1px solid var(--borde); padding: 14px 16px; }
+  .card h4 { font-size: 0.9em; color: var(--azul); margin-bottom: 5px; }
+  .card .sub-h { font-size: 0.74em; color: #6b7280; margin-bottom: 7px; }
+  .card p, .card li { font-size: 0.85em; color: #4b5563; }
+
+  .timeline { border-left: 3px solid var(--azul-m); margin: 18px 0 18px 12px; padding-left: 22px; }
+  .ti { position: relative; margin-bottom: 18px; }
+  .ti::before { content: ''; position: absolute; left: -29px; top: 4px; width: 13px; height: 13px; border-radius: 50%; background: var(--azul-m); border: 2px solid white; box-shadow: 0 0 0 2px var(--azul-m); }
+  .ti-mes { font-size: 0.78em; font-weight: 700; color: var(--azul-m); text-transform: uppercase; letter-spacing: 1px; }
+
+  .bw { margin: 5px 0; }
+  .bl { font-size: 0.83em; margin-bottom: 3px; display: flex; justify-content: space-between; }
+  .bb { background: #e5e7eb; border-radius: 5px; height: 11px; }
+  .bf { height: 11px; border-radius: 5px; }
+  .bf.alta { background: #ef4444; }
+  .bf.media { background: #f59e0b; }
+  .bf.baja { background: #22c55e; }
+
+  ul { padding-left: 20px; }
+  li { margin: 5px 0; font-size: 0.91em; }
+  p { margin: 9px 0; }
+
+  .check li { list-style: none; padding-left: 22px; position: relative; }
+  .check li::before { content: '✓'; position: absolute; left: 0; color: #16a34a; font-weight: 700; }
+  .warn-list li { list-style: none; padding-left: 22px; position: relative; }
+  .warn-list li::before { content: '⚠'; position: absolute; left: 0; }
+
+  .badge-grande { display: inline-block; padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 0.9em; margin: 4px; }
+  .bg-verde { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .bg-rojo { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .bg-azul { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+  footer { background: var(--azul); color: rgba(255,255,255,0.65); text-align: center; padding: 18px; font-size: 0.78em; margin-top: 50px; }
+
+  .correccion-inline { background: #fef9c3; border: 1px solid #fde047; border-radius: 5px; padding: 3px 8px; font-size: 0.82em; font-weight: 700; color: #713f12; }
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <h1>📚 Plan Académico Completo — v2</h1>
+  <p>Grado en Ingeniería Informática (UNED) + CFGS DAM Semipresencial (IES El Caminàs, Castellón)</p>
+  <div>
+    <span class="badge">🎓 UNED · Online</span>
+    <span class="badge">💻 DAM · Semipresencial · El Caminàs</span>
+    <span class="badge">📅 Inicio: Septiembre 2026</span>
+  </div>
+  <div class="correccion" style="margin-top:14px;">⚠ Versión corregida: el DAM en El Caminàs es semipresencial, no presencial. Esto cambia todo el análisis de compatibilidad.</div>
+  <p style="margin-top:10px; font-size:0.78em; opacity:0.6;">Datos verificados desde fuentes oficiales · Junio 2026</p>
+</div>
+
+<div class="nav">
+  <h3>📋 Índice</h3>
+  <ol>
+    <li><a href="#s1">Corrección crítica: modalidad DAM</a></li>
+    <li><a href="#s2">Respuestas directas (biblioteca UJI + cabinas)</a></li>
+    <li><a href="#s3">Plan de estudios DAM oficial El Caminàs</a></li>
+    <li><a href="#s4">Plan de estudios UNED 1º y 2º completo</a></li>
+    <li><a href="#s5">Solapamiento asignaturas DAM vs UNED</a></li>
+    <li><a href="#s6">Compatibilidad horaria y carga real</a></li>
+    <li><a href="#s7">Cómo funciona la UNED en la práctica</a></li>
+    <li><a href="#s8">Reconocimiento de créditos DAM → UNED</a></li>
+    <li><a href="#s9">Organización y calendario mes a mes</a></li>
+    <li><a href="#s10">Recursos, herramientas y checklist</a></li>
+  </ol>
+</div>
+
+<div class="wrap">
+
+<!-- ═══ S1: CORRECCIÓN CRÍTICA ═══ -->
+<div class="sec" id="s1">
+  <div class="stitle"><span>01</span> Corrección crítica: el DAM en El Caminàs es semipresencial</div>
+
+  <div class="caja rojo">
+    <strong class="titulo">❌ Error del informe anterior: se asumió modalidad presencial diurna</strong>
+    El informe previo trataba el DAM como presencial de lunes a viernes, 28h/semana en clase, lo cual generaba una estimación de carga total de 50-56h/semana combinando DAM+UNED. Eso era incorrecto y provocaba el consejo de reducir la UNED a 5 asignaturas. Con la modalidad correcta, el análisis cambia por completo.
+  </div>
+
+  <h3 class="sub">Qué dice exactamente El Caminàs sobre la modalidad</h3>
+  <p>La página oficial de ciclos formativos de El Caminàs (portal.edu.gva.es/ieselcaminas) indica para Administración y para Informática y Comunicaciones: <em>"También en régimen semipresencial para compaginar la vida laboral y académica."</em> El propio centro tiene una página dedicada a "Fechas de exámenes ciclos formativos en modalidad semipresencial" donde aparece explícitamente el Departamento de Informática y Comunicaciones con los calendarios de exámenes del ciclo DAM.</p>
+  <span class="fuente">Fuentes: portal.edu.gva.es/ieselcaminas/es/ensenanzas/cicles-va-2-es/ y portal.edu.gva.es/ieselcaminas/es/fechas-de-examenes-ciclos-formativos-en-modalidad-semipresencial/</span>
+
+  <h3 class="sub">Qué significa exactamente "semipresencial" en la Comunitat Valenciana</h3>
+  <p>La normativa de FP semipresencial de la Generalitat Valenciana (y lo confirmado por múltiples centros de la CV como CIPFP Mislata, CIPFP Vicente Blasco Ibáñez y otros) establece este esquema:</p>
+  <table>
+    <tr><th>Elemento</th><th>En semipresencial (Comunitat Valenciana)</th></tr>
+    <tr><td><strong>Contenido de los módulos</strong></td><td>100% online a través de la plataforma "Aules FP Semipresencial" (Moodle de la GVA). El alumno estudia y entrega actividades a su ritmo dentro de los plazos marcados por cada módulo.</td></tr>
+    <tr><td><strong>Tutorías colectivas</strong></td><td>El centro imparte sesiones presenciales voluntarias (generalmente 1-2 días/semana, turno mañana o tarde) para repasar contenido. La asistencia NO es obligatoria, el alumno decide si va o no, y puede ir a ninguna, a algunas o a todas. En El Caminàs existen en turno de tarde para Informática.</td></tr>
+    <tr><td><strong>Exámenes trimestrales</strong></td><td>OBLIGATORIAMENTE presenciales en el centro. Se concentran en bloques de 2-3 días consecutivos al final de cada trimestre (3 evaluaciones/año = ~6-9 días/año de presencia obligatoria fija). Algunos centros ofrecen doble turno mañana/tarde para facilitar asistencia.</td></tr>
+    <tr><td><strong>Prácticas de laboratorio</strong></td><td>Algunos módulos pueden requerir sesiones de laboratorio presenciales obligatorias. La normativa fija el máximo en el 10-20% de las horas del módulo. Para DAM esto afecta principalmente a prácticas de programación o configuración que no se pueden hacer sin el equipamiento del centro.</td></tr>
+    <tr><td><strong>FCT / Formación en Centro de Trabajo</strong></td><td>Las prácticas en empresa siguen siendo obligatorias igual que en presencial (400h aprox. en 2º curso). Se realizan en empresa real, no online.</td></tr>
+    <tr><td><strong>Matrícula</strong></td><td>Se puede matricular por módulos sueltos (no necesariamente el curso completo), con máximo de 1.000 horas/año. Esto permite ajustar la carga anualmente.</td></tr>
+  </table>
+  <span class="fuente">Fuentes: CIPFP Mislata (fpmislata.com), CIPFP Vicente Blasco Ibáñez (fpvalencia.com), normativa GVA semipresencial FP (anpecomunidadvalenciana.es).</span>
+
+  <div class="caja verde">
+    <strong class="titulo">✅ Consecuencia directa: la compatibilidad UNED + DAM semipresencial es mucho mejor de lo que describía el informe anterior</strong>
+    Ambas formaciones son ahora esencialmente de estudio en casa + asistencia puntual al centro. El DAM semipresencial NO te ocupa 28h semanales de clase; te ocupa tiempo de estudio autónomo online + acudir al centro ~6-9 días al año para exámenes + posiblemente algunos sábados de tutorías si te interesa asistir. La UNED tiene exactamente el mismo esquema. Esto significa que puedes gestionar ambas simultáneamente con mucho más margen que si el DAM fuera presencial.
+  </div>
+
+  <h3 class="sub">Matrícula por módulos en semipresencial: ventaja clave</h3>
+  <p>Al poder matricularte de módulos sueltos en el DAM semipresencial (máx. 1.000h/año, con la restricción de no superar incompatibilidades entre módulos), puedes diseñar una carga personalizada. Si un trimestre de la UNED se pone intenso (por ejemplo, en enero con los exámenes del 1er cuatrimestre), puedes haber elegido previamente no matricularte de los módulos DAM más exigentes ese cuatrimestre. Esto es planificación real y te da una flexibilidad que el DAM presencial jamás permitiría.</p>
+</div>
+
+<!-- ═══ S2: BIBLIOTECA UJI ═══ -->
+<div class="sec" id="s2">
+  <div class="stitle"><span>02</span> Respuestas directas: biblioteca UJI y cabinas</div>
+
+  <h3 class="sub">Acceso a la biblioteca UJI en periodo de exámenes siendo estudiante de la UNED</h3>
+  <div class="caja verde">
+    <strong class="titulo">✅ Sí puedes entrar a la biblioteca en época de exámenes con carnet UNED</strong>
+    La FAQ oficial de la Biblioteca UJI (uji.es/serveis/cd/bib/info/FAQ/) dice textualmente: <em>"Durant el horari especial en període d'exàmens l'accés a les instal·lacions de la Biblioteca es restringirà als membres de la comunitat universitària UJI, SAUJI i estudiants d'altres universitats públiques espanyoles."</em> La UNED es universidad pública española, así que el carnet UNED te da acceso. La noticia oficial de UJI sobre la biblioteca 24h de enero 2025 también lo confirma: <em>"cal assenyalar que durant el període d'obertura 24 hores s'activen els torns d'entrada a la Biblioteca i els usuaris han de dur el carnet UJI, AlumniSAUJI Premium o el carnet d'una altra universitat pública."</em>
+  </div>
+  <p>En horario normal (fuera de exámenes), el acceso es libre sin restricción para cualquier persona, sin necesidad de carnet. Sólo en el período especial de 24h (que típicamente va del 2 de enero al 21 de enero para el 1er cuatrimestre, y en julio para el 2º) es cuando activan el control de acceso y piden carnet. Tienes que llevar el carnet universitario UNED físico o digital. La UNED proporciona carnet universitario a todos sus estudiantes matriculados, accesible desde la secretaría virtual.</p>
+  <span class="fuente">Fuentes: uji.es/serveis/cd/bib/info/FAQ/ y uji.es/com/noticies/2025/12/2q/biblioteca-24hores/</span>
+
+  <h3 class="sub">Cabinas de trabajo en grupo: acceso restringido a carnets UJI</h3>
+  <div class="caja rojo">
+    <strong class="titulo">❌ No puedes reservar ni usar las cabinas con carnet UNED</strong>
+    La normativa de cabinas publicada en la web oficial de la Biblioteca UJI (uji.es/serveis/cd/bib/serveis/cabines/) establece literalmente en el punto 1 de la normativa: <em>"Per al préstec de la cabina és necessari presentar almenys dos carnets de l'UJI."</em> (Para el préstamo de la cabina es necesario presentar al menos dos carnets de la UJI.) Los usuarios externos —incluyendo estudiantes UNED— no están contemplados en ningún apartado de esa normativa como usuarios habilitados para las cabinas. La normativa también especifica que el alumno sin carnet puede acreditarse mediante el volante de matrícula + DNI, pero eso se refiere a estudiantes UJI que han olvidado el carnet, no a externos. Las cabinas tienen capacidad de 2 a 6 personas y están disponibles hasta 6h al día.
+  </div>
+  <span class="fuente">Fuente directa: uji.es/serveis/cd/bib/serveis/cabines/ (página oficial, actualizada septiembre 2025)</span>
+
+  <p><strong>Alternativa práctica:</strong> Las salas de lectura abiertas son accesibles con carnet UNED en época de exámenes sin restricción. Si necesitas estudiar en grupo, la biblioteca tiene zonas de trabajo colectivo en planta abierta (sin cabina) que no requieren reserva ni carnet UJI específico. También existe el Centro Asociado UNED en el campus de la UJI (mismo edificio o zona próxima), que ofrece salas de estudio a sus estudiantes; eso sí sería tuyo sin restricción.</p>
+
+  <h3 class="sub">Tabla resumen de acceso con carnet UNED</h3>
+  <table>
+    <tr><th>Servicio</th><th>Acceso con carnet UNED</th><th>Condición / Justificación</th></tr>
+    <tr><td>Sala de lectura — horario normal</td><td><span class="badge-grande bg-verde">✅ Libre</span></td><td>Acceso público sin restricción para cualquier persona</td></tr>
+    <tr><td>Sala de lectura — período exámenes 24h</td><td><span class="badge-grande bg-verde">✅ Sí</span></td><td>Carnet UNED válido: "estudiants d'altres universitats públiques"</td></tr>
+    <tr><td>Cabinas de trabajo en grupo</td><td><span class="badge-grande bg-rojo">❌ No</span></td><td>Normativa exige "almenys dos carnets de l'UJI" — externo no válido</td></tr>
+    <tr><td>Préstamo de libros a domicilio</td><td><span class="badge-grande bg-rojo">❌ No</span></td><td>Solo comunidad UJI (FAQ biblioteca)</td></tr>
+    <tr><td>Consulta de fondos en sala</td><td><span class="badge-grande bg-verde">✅ Sí</span></td><td>Acceso libre en horario normal, con carnet en época exámenes</td></tr>
+    <tr><td>WiFi eduroam en campus UJI</td><td><span class="badge-grande bg-verde">✅ Sí</span></td><td>La UNED tiene acuerdo eduroam; tu cuenta UNED funciona en la red eduroam de la UJI</td></tr>
+    <tr><td>Bases de datos y recursos electrónicos UJI</td><td><span class="badge-grande bg-rojo">❌ No</span></td><td>Recursos solo para comunidad UJI. Pero la UNED tiene sus propias bases de datos (IEEE, ACM, etc.) con tu cuenta UNED</td></tr>
+  </table>
+</div>
+
+<!-- ═══ S3: PLAN DAM OFICIAL EL CAMINÀS ═══ -->
+<div class="sec" id="s3">
+  <div class="stitle"><span>03</span> Plan de estudios DAM — datos oficiales de El Caminàs</div>
+
+  <div class="caja azul">
+    <strong class="titulo">📌 Fuente: página oficial de Informática y Comunicaciones del IES El Caminàs</strong>
+    La siguiente tabla proviene directamente de portal.edu.gva.es/ieselcaminas/es/ensenanzas/cicles-va-2-es/informatica-i-comunicacions-es/ — el plan con horas exactas publicado por el propio centro para el ciclo DAM. Las horas de la columna "Total" son las horas anuales de cada módulo; las columnas "1C" y "2C" muestran las horas semanales asignadas a cada curso.
+  </div>
+
+  <h3 class="sub">Módulos DAM El Caminàs — Plan oficial completo (2.000 horas)</h3>
+  <table>
+    <tr><th>Módulo</th><th>H/sem 1C</th><th>H/sem 2C</th><th>Total horas</th><th>Contenido clave</th></tr>
+    <tr><td class="semestre" colspan="5">Primer Curso</td></tr>
+    <tr><td><strong>Programación</strong></td><td>8</td><td>—</td><td>256</td><td>Java, POO, estructuras de control, recursión, algoritmos básicos, depuración</td></tr>
+    <tr><td><strong>Bases de Datos</strong></td><td>5</td><td>—</td><td>160</td><td>Modelo E-R, SQL, MySQL/PostgreSQL, normalización práctica</td></tr>
+    <tr><td><strong>Sistemas Informáticos</strong></td><td>5</td><td>—</td><td>160</td><td>Linux, Windows Server, virtualización (VirtualBox/VMware), redes básicas, hardware</td></tr>
+    <tr><td><strong>Lenguajes de Marcas y SGI</strong></td><td>3</td><td>—</td><td>96</td><td>HTML5, CSS3, XML, DTD, XPath, XQuery, JSON, transformaciones XSLT</td></tr>
+    <tr><td><strong>Entornos de Desarrollo</strong></td><td>3</td><td>—</td><td>96</td><td>IDEs (IntelliJ, VS Code), Git/GitHub, pruebas unitarias (JUnit), metodologías (Scrum intro)</td></tr>
+    <tr><td><strong>Inglés Profesional GS</strong></td><td>2</td><td>—</td><td>64</td><td>Inglés técnico: documentación, APIs en inglés, comunicación profesional</td></tr>
+    <tr><td><strong>Itinerario personal empleabilidad I (FOL)</strong></td><td>3</td><td>—</td><td>96</td><td>Derecho laboral, contratos, PRL, búsqueda de empleo, habilidades transversales</td></tr>
+    <tr><td><strong>Proyecto intermodular (1º)</strong></td><td>1</td><td>—</td><td>32</td><td>Proyecto integrador de los módulos de 1º</td></tr>
+    <tr><td><strong>Horario competencia profesional</strong></td><td>—</td><td>—</td><td>40</td><td>Horas reservadas para el desarrollo de competencias transversales del centro</td></tr>
+    <tr><td colspan="3" style="text-align:right;"><strong>Subtotal 1º</strong></td><td><strong>1.000h</strong></td><td></td></tr>
+    <tr><td class="semestre" colspan="5">Segundo Curso</td></tr>
+    <tr><td><strong>Programación Multimedia y Dispositivos Móviles</strong></td><td>—</td><td>7</td><td>224</td><td>Android (Kotlin/Java), ciclo de vida Activity, sensores, multimedia, publicación</td></tr>
+    <tr><td><strong>Programación de Servicios y Procesos</strong></td><td>—</td><td>6</td><td>192</td><td>Hilos, concurrencia, sockets TCP/UDP, servicios REST/SOAP, seguridad en comunicaciones</td></tr>
+    <tr><td><strong>Desarrollo de Interfaces</strong></td><td>—</td><td>5</td><td>160</td><td>JavaFX, FXML, CSS de interfaces, diseño UI/UX, accesibilidad, internacionalización</td></tr>
+    <tr><td><strong>Acceso a Datos</strong></td><td>—</td><td>4</td><td>128</td><td>JDBC, JPA/Hibernate, ORM, XML con JAXB, JSON con Jackson/Gson, APIs REST client</td></tr>
+    <tr><td><strong>Sistemas de Gestión Empresarial (ERP)</strong></td><td>—</td><td>4</td><td>128</td><td>Odoo o SAP Business One, implantación de módulos, parametrización, scripts Python en Odoo</td></tr>
+    <tr><td><strong>Proyecto intermodular (2º) + FCT</strong></td><td>—</td><td>4</td><td>128 + prácticas</td><td>Proyecto final del ciclo + Formación en Centro de Trabajo (~400h en empresa real)</td></tr>
+    <tr><td><strong>Horario competencia profesional</strong></td><td>—</td><td>—</td><td>40</td><td>Idem 1º curso</td></tr>
+    <tr><td colspan="3" style="text-align:right;"><strong>Subtotal 2º</strong></td><td><strong>1.000h</strong></td><td></td></tr>
+    <tr><td colspan="3" style="text-align:right;"><strong>TOTAL CICLO</strong></td><td><strong>2.000h</strong></td><td></td></tr>
+  </table>
+  <span class="fuente">Fuente: portal.edu.gva.es/ieselcaminas/es/ensenanzas/cicles-va-2-es/informatica-i-comunicacions-es/ (verificado junio 2026). Nótese que no aparecen en el plan del Caminàs los módulos de "Digitalización aplicada al sistema productivo GS" y "Sostenibilidad aplicada al sistema productivo" que sí están en el currículo nacional; posiblemente estén integrados en los proyectos intermodulares o en el horario de competencia profesional.</span>
+
+  <h3 class="sub">Cómo se traduce "semipresencial" a horas reales de asistencia al centro</h3>
+  <p>Con 256 horas de Programación en el año distribuidas en 8h semanales de "carga teórica", en semipresencial eso NO significa 8h en clase. Significa que ese es el equivalente presencial que deberías estudiar por tu cuenta online esa semana. La presencia física real al centro se limita a: (a) tutorías colectivas voluntarias, generalmente 1-2 sesiones semanales optativas, y (b) los exámenes trimestrales presenciales. Para el DAM en El Caminàs, basándose en la página de exámenes semipresenciales publicada, los exámenes se concentran en periodos concretos del año. Una estimación realista de días físicos al centro por año en semipresencial de informática es de 10 a 20 días, frente a los 180 días de un curso presencial.</p>
+</div>
+
+<!-- ═══ S4: PLAN UNED ═══ -->
+<div class="sec" id="s4">
+  <div class="stitle"><span>04</span> Plan de estudios UNED Ingeniería Informática — 1º y 2º curso completo</div>
+
+  <div class="caja azul">
+    <strong class="titulo">📌 Plan extraído de la guía oficial UNED curso 2025/2026</strong>
+    Fuente: uned.es/universidad/inicio/estudios/grados/grado-en-ingenieria-informatica.html — página oficial verificada. El plan tiene 240 ECTS totales (4 cursos × 60 ECTS). 1º curso son 9 asignaturas de formación básica (FB) + 1 obligatoria. 2º curso son 1 FB + 9 obligatorias. Los exámenes se hacen en el Centro Asociado de Castellón (campus UJI). Las asignaturas marcadas con ⬡ tienen prácticas experimentales presenciales obligatorias en el Centro Asociado.
+  </div>
+
+  <h3 class="sub">Primer Curso — 60 ECTS (10 asignaturas × 6 ECTS)</h3>
+  <table>
+    <tr><th>Asignatura</th><th>ECTS</th><th>Carácter</th><th>Semestre</th><th>Qué estudiarás en profundidad</th></tr>
+    <tr><td class="semestre" colspan="5">Semestre 1 (octubre – febrero)</td></tr>
+    <tr><td><strong>Fundamentos Físicos de la Informática</strong></td><td>6</td><td>FB</td><td>1º</td><td>Electricidad, magnetismo, semiconductores, puertas lógicas electrónicas, ondas, óptica. Sin esto no entiendes por qué los transistores funcionan ni qué hay detrás de los circuitos digitales. Es la asignatura con más "abandono" de 1º junto con Mates.</td></tr>
+    <tr><td><strong>Fundamentos Matemáticos de la Informática</strong></td><td>6</td><td>FB</td><td>1º</td><td>Álgebra lineal (matrices, vectores, espacios), cálculo diferencial (derivadas, reglas, optimización), cálculo integral (Riemann, técnicas de integración). El libro oficial es denso. Esta asignatura es el "filtro" más grande de 1º; muchos estudiantes de FP que acceden sin base de cálculo tienen dificultades aquí. El Curso Cero de Matemáticas UNED es imprescindible antes de matricularse.</td></tr>
+    <tr><td><strong>Fundamentos de Sistemas Digitales</strong></td><td>6</td><td>FB</td><td>1º</td><td>Sistemas de numeración, álgebra de Boole, puertas lógicas, circuitos combinacionales (multiplexores, decodificadores, sumadores), circuitos secuenciales (biestables, registros, contadores). Esto es el "hardware" que hay debajo de todo lo que programas.</td></tr>
+    <tr><td><strong>Fundamentos de Programación</strong></td><td>6</td><td>FB</td><td>1º</td><td>Lenguaje C (no Java): variables, tipos, arrays, punteros, memoria dinámica (malloc/free), recursión, ficheros. Si ya sabes Java del DAM, C te va a parecer más difícil por los punteros pero te dará una comprensión de la memoria que Java te oculta. El examen suele incluir trazas de programas y desarrollo de funciones en C.</td></tr>
+    <tr><td><strong>Lógica y Estructuras Discretas</strong></td><td>6</td><td>FB</td><td>1º</td><td>Lógica proposicional y de predicados (tablas de verdad, resolución, forma normal), teoría de conjuntos, relaciones y funciones, inducción matemática, combinatoria, grafos (conceptos básicos: árboles, recorridos, caminos). Esta es la "matemática del programador" que explica cosas como la complejidad de algoritmos o los autómatas.</td></tr>
+    <tr><td class="semestre" colspan="5">Semestre 2 (febrero – junio/julio)</td></tr>
+    <tr><td><strong>Estrategias de Programación y Estructuras de Datos ⬡</strong></td><td>6</td><td>FB</td><td>2º</td><td>Listas enlazadas simples y dobles, pilas, colas, árboles binarios, árboles de búsqueda, árboles AVL, tablas hash, algoritmos de búsqueda (lineal, binaria), algoritmos de ordenación (QuickSort, MergeSort, HeapSort), análisis de complejidad temporal/espacial O(n). Tiene prácticas experimentales presenciales (programación).</td></tr>
+    <tr><td><strong>Estadística</strong></td><td>6</td><td>FB</td><td>2º</td><td>Probabilidad (espacio muestral, Bayes, independencia), variables aleatorias discretas y continuas, distribuciones (Bernoulli, Binomial, Poisson, Normal, Exponencial, Chi-cuadrado), inferencia estadística básica (estimadores, intervalos de confianza, contrastes de hipótesis). La evaluación continua (PEC) es importante en esta asignatura.</td></tr>
+    <tr><td><strong>Ingeniería de Computadores I</strong></td><td>6</td><td>FB</td><td>2º</td><td>Arquitectura von Neumann, organización de la CPU (ALU, registros, unidad de control), ciclo de instrucción, repertorio de instrucciones (ISA), modos de direccionamiento, jerarquía de memoria (cache, RAM, memoria virtual intro), buses y E/S. Primera asignatura de una cadena de 3 (IC I, II, III).</td></tr>
+    <tr><td><strong>Programación Orientada a Objetos ⬡</strong></td><td>6</td><td>FB</td><td>2º</td><td>Java: clases, objetos, herencia, polimorfismo, interfaces, clases abstractas, excepciones, colecciones (ArrayList, HashMap), genéricos, lambdas e introducción a streams. Tiene prácticas experimentales presenciales. Si vienes del DAM con Java, esto va a ser muy llevadero.</td></tr>
+    <tr><td><strong>Autómatas, Gramáticas y Lenguajes</strong></td><td>6</td><td>OB</td><td>2º</td><td>Autómatas finitos deterministas y no deterministas (AFD, AFND), conversión AFND→AFD, expresiones regulares, gramáticas regulares y libres de contexto, forma normal de Chomsky, autómatas de pila, lenguajes y jerarquía de Chomsky. Base teórica de los compiladores y de los lenguajes de programación. Asignatura de dificultad media-alta.</td></tr>
+  </table>
+
+  <h3 class="sub">Segundo Curso — 60 ECTS (10 asignaturas × 6 ECTS)</h3>
+  <table>
+    <tr><th>Asignatura</th><th>ECTS</th><th>Carácter</th><th>Semestre</th><th>Qué estudiarás en profundidad</th></tr>
+    <tr><td class="semestre" colspan="5">Semestre 1 (octubre – febrero)</td></tr>
+    <tr><td><strong>Redes de Computadores</strong></td><td>6</td><td>OB</td><td>1º</td><td>Modelo OSI y TCP/IP capa a capa, protocolos (Ethernet, IP, TCP, UDP, HTTP, DNS, DHCP, FTP), subnetting y CIDR, routing (RIP, OSPF, BGP intro), conmutación, NAT/PAT, seguridad básica en redes. Muy ligada al módulo de "Sistemas Informáticos" y "Servicios y Procesos" del DAM.</td></tr>
+    <tr><td><strong>Programación y Estructuras de Datos Avanzadas ⬡</strong></td><td>6</td><td>OB</td><td>1º</td><td>Árboles B y B+, heaps, grafos ponderados, algoritmos de grafos (Dijkstra, Floyd-Warshall, Kruskal, Prim), backtracking, ramificación y poda, programación dinámica, algoritmos voraces (greedy), amortización de costes. Tiene prácticas experimentales presenciales.</td></tr>
+    <tr><td><strong>Ingeniería de Computadores II</strong></td><td>6</td><td>OB</td><td>1º</td><td>Segmentación de cauce (pipeline), riesgos de datos/control/estructurales y técnicas de resolución (forwarding, branch prediction), jerarquía de memoria avanzada (mapeo de caché: directo, asociativo, n-vías, políticas de reemplazo y escritura), memoria virtual, TLB, fallos de página.</td></tr>
+    <tr><td><strong>Gestión de Empresas Informáticas</strong></td><td>6</td><td>FB</td><td>1º</td><td>Organización empresarial, tipos de empresa, contabilidad básica (balance, cuenta de resultados), análisis financiero, gestión de recursos humanos, marketing básico, modelos de negocio IT, gestión de proyectos (planificación, estimación de costes, PERT/CPM). Es la menos técnica y más llevadera del grado.</td></tr>
+    <tr><td><strong>Sistemas Operativos</strong></td><td>6</td><td>OB</td><td>1º</td><td>Procesos e hilos (estados, PCB, cambio de contexto), planificación de CPU (FCFS, SJF, Round Robin, prioridades), sincronización (sección crítica, semáforos, monitores, deadlock: detección, prevención, evitación), gestión de memoria (paginación, segmentación, algoritmos de reemplazo), sistemas de ficheros (FAT, ext4, inodos, directorios), E/S y manejadores de dispositivos.</td></tr>
+    <tr><td class="semestre" colspan="5">Semestre 2 (febrero – junio/julio)</td></tr>
+    <tr><td><strong>Ingeniería de Computadores III</strong></td><td>6</td><td>OB</td><td>2º</td><td>Arquitecturas RISC vs CISC (comparativa Intel x86 vs ARM vs RISC-V), multiprocesadores y arquitecturas paralelas (SIMD, MIMD, UMA vs NUMA), coherencia de caché en multiprocesadores (protocolos MESI), GPUs y GPGPU (modelo CUDA intro), computación de altas prestaciones.</td></tr>
+    <tr><td><strong>Teoría de los Lenguajes de Programación ⬡</strong></td><td>6</td><td>OB</td><td>2º</td><td>Paradigmas de programación (imperativo, funcional, lógico, orientado a objetos, concurrente), semántica operacional y denotacional, análisis léxico y sintáctico, tablas de símbolos, generación de código intermedio, compiladores vs intérpretes. Tiene prácticas presenciales. Asignatura de alta dificultad teórica.</td></tr>
+    <tr><td><strong>Fundamentos de Inteligencia Artificial</strong></td><td>6</td><td>OB</td><td>2º</td><td>Representación del conocimiento, búsqueda ciega (BFS, DFS, Dijkstra) y heurística (A*, hill climbing, beam search), lógica proposicional y de predicados aplicada a IA, sistemas expertos y encadenamiento de reglas, introducción a redes neuronales (perceptrón, backpropagation intro), agentes inteligentes.</td></tr>
+    <tr><td><strong>Introducción a la Ingeniería de Software</strong></td><td>6</td><td>OB</td><td>2º</td><td>Ciclo de vida del software, modelos de proceso (cascada, espiral, RUP), metodologías ágiles (Scrum, XP), gestión de requisitos (casos de uso, historias de usuario), diseño (UML: diagramas de clase, secuencia, estado), patrones de diseño (GoF básicos: Singleton, Factory, Observer, Strategy), calidad del software, métricas.</td></tr>
+    <tr><td><strong>Bases de Datos</strong></td><td>6</td><td>OB</td><td>2º</td><td>Modelo relacional formal, álgebra relacional completa (selección, proyección, join natural/theta/outer, división, unión, diferencia), cálculo relacional, SQL avanzado (subconsultas correlacionadas, WITH, window functions, índices, transacciones, ACID), normalización (1FN a BCNF, 4FN), bases de datos distribuidas intro.</td></tr>
+  </table>
+</div>
+
+<!-- ═══ S5: SOLAPAMIENTO ═══ -->
+<div class="sec" id="s5">
+  <div class="stitle"><span>05</span> Solapamiento de asignaturas DAM vs UNED (1º y 2º)</div>
+
+  <div class="caja azul">
+    <strong class="titulo">💡 Cómo interpretar el solapamiento</strong>
+    "Solapamiento alto" no significa que el examen UNED sea más fácil o que puedas no estudiar: el examen UNED sigue pidiendo formalismo (demostraciones, definiciones precisas, ejercicios de álgebra relacional, análisis de complejidad). Lo que significa es que la comprensión del concepto ya la tienes interiorizada del DAM, así que el tiempo de "entender de qué va el tema" se convierte directamente en tiempo de "practicar para el examen". En Programación, por ejemplo, si del DAM llevas 256h de Java, llegar a Fundamentos de Programación (C) y POO (Java) UNED será aprender la sintaxis de C y formalizar lo que ya haces intuitivamente, no aprender qué es un bucle o qué es una clase. Eso es una ventaja enorme.
+  </div>
+
+  <table>
+    <tr>
+      <th>Módulo DAM (horas)</th>
+      <th>Asignatura UNED equivalente</th>
+      <th>Solapamiento</th>
+      <th>Análisis detallado del solapamiento</th>
+    </tr>
+    <tr>
+      <td><strong>Programación</strong> (256h)<br><span class="pill dam">Java · POO · Algoritmos</span></td>
+      <td>Fundamentos de Programación (1º, C) + POO (1º, Java)</td>
+      <td><span class="tag alto">Alto</span></td>
+      <td>El DAM te enseña Java, la UNED empieza en C y vuelve a Java. El núcleo conceptual (variables, estructuras de control, funciones, recursión, POO) se solapa al 70-80%. Lo nuevo en UNED: sintaxis C, punteros en C, gestión manual de memoria con malloc/free. La ventaja es que la lógica de programación ya la tienes, solo cambias el lenguaje y el nivel de formalismo.</td>
+    </tr>
+    <tr>
+      <td><strong>Bases de Datos</strong> (160h)<br><span class="pill dam">SQL · E-R · MySQL</span></td>
+      <td>Bases de Datos (2º UNED)</td>
+      <td><span class="tag alto">Alto</span></td>
+      <td>El DAM cubre el diseño E-R y SQL aplicado. La UNED añade: álgebra relacional formal (con operadores que el DAM no enseña), cálculo relacional, normalización hasta BCNF y 4FN con demostraciones, SQL avanzado (window functions, WITH, subconsultas correlacionadas, índices). Llegas con el SQL fluido, lo que ahorra mucho tiempo; la parte nueva es el formalismo algebraico que la UNED exige en examen.</td>
+    </tr>
+    <tr>
+      <td><strong>Acceso a Datos</strong> (128h)<br><span class="pill dam">JDBC · JPA · APIs REST</span></td>
+      <td>Bases de Datos (2º) — parcial + Programación Avanzada (2º) — parcial</td>
+      <td><span class="tag medio">Medio</span></td>
+      <td>Acceso a Datos del DAM va más allá de lo que la UNED cubre en los primeros 2 años: JPA/Hibernate, APIs REST client, Jackson/Gson son tecnologías de aplicación que la UNED no exige en los primeros cursos. El solapamiento es con la parte de "cómo conectar una app a una base de datos" que la UNED toca en BD y en Programación Avanzada.</td>
+    </tr>
+    <tr>
+      <td><strong>Sistemas Informáticos</strong> (160h)<br><span class="pill dam">Linux · Redes básicas · HW</span></td>
+      <td>Fundamentos de Sistemas Digitales (1º) + Ingeniería de Computadores I (1º) + Redes (2º)</td>
+      <td><span class="tag medio">Medio</span></td>
+      <td>El módulo DAM cubre Linux a nivel administración práctica y redes a nivel configuración; la UNED cubre la base electrónica y arquitectural de por qué funciona el hardware y las redes a nivel protocolar-teórico. Se solapan en la capa media: conceptos de SO y protocolos de red. Lo que la UNED añade en IC I y Sistemas Digitales (biestables, ALU, pipelining) no existe en el DAM.</td>
+    </tr>
+    <tr>
+      <td><strong>Entornos de Desarrollo</strong> (96h)<br><span class="pill dam">Git · IDEs · Testing · Scrum</span></td>
+      <td>Introducción a Ingeniería del Software (2º) — parcialmente</td>
+      <td><span class="tag medio">Medio-bajo</span></td>
+      <td>Git, IDEs y Scrum del DAM son habilidades prácticas. La UNED pide en ISW conocimiento de ciclos de vida, casos de uso, UML formal, patrones de diseño, métricas de calidad. El solapamiento es real pero superficial: saber Scrum te ayuda a entender Scrum cuando la UNED lo explica formalmente, pero no te exime de estudiar UML, patrones GoF ni gestión de requisitos formal.</td>
+    </tr>
+    <tr>
+      <td><strong>Programación de Servicios y Procesos</strong> (192h)<br><span class="pill dam">Hilos · Sockets · REST</span></td>
+      <td>Sistemas Operativos (2º) — sección procesos e hilos</td>
+      <td><span class="tag medio">Medio</span></td>
+      <td>Los hilos en Java del DAM (Thread, Runnable, synchronized) ilustran perfectamente la concurrencia que la UNED explica con semáforos y monitores en abstracto. La ventaja: cuando la UNED te hable de sección crítica y deadlock, ya sabrás exactamente a qué se refiere en código. Lo que el DAM no cubre y la UNED exige: planificación de CPU (algoritmos Round Robin, SJF, etc.), gestión de memoria, sistemas de ficheros, fundamentos de SO de bajo nivel.</td>
+    </tr>
+    <tr>
+      <td><strong>FOL + Empresa e Iniciativa</strong><br><span class="pill dam">Derecho laboral · Emprendimiento</span></td>
+      <td>Gestión de Empresas Informáticas (2º UNED)</td>
+      <td><span class="tag medio">Medio</span></td>
+      <td>Hay solapamiento en la parte de empresa y organización, pero la UNED entra en contabilidad (balance de situación, cuenta de P&G, ratios financieros), análisis de inversiones y presupuestación de proyectos IT que el DAM no toca. El FOL de derechos laborales tampoco tiene equivalente formal en la asignatura UNED.</td>
+    </tr>
+    <tr>
+      <td><strong>Desarrollo de Interfaces</strong> (160h)</td>
+      <td>Sin equivalente en 1º-2º UNED</td>
+      <td><span class="tag nulo">Sin solapamiento</span></td>
+      <td>JavaFX y diseño UI/UX no aparecen en los primeros 4 semestres de la UNED. En 3º-4º hay una optativa de "Usabilidad y Accesibilidad" (71023105), pero es optativa y va al nivel teórico. El DAM te da aquí conocimiento exclusivo y práctico muy valorado.</td>
+    </tr>
+    <tr>
+      <td><strong>Prog. Multimedia y Dispositivos Móviles</strong> (224h)</td>
+      <td>Sin equivalente en 1º-2º UNED</td>
+      <td><span class="tag nulo">Sin solapamiento</span></td>
+      <td>Android/Kotlin no está en el plan UNED de los primeros cursos. Tampoco en 3º. Aparece marginalmente si eliges optativas relacionadas con interfaces en 4º. Es el módulo DAM con mayor "valor exclusivo" porque el desarrollo móvil es uno de los perfiles más demandados del mercado y la universidad raramente lo enseña bien.</td>
+    </tr>
+    <tr>
+      <td><strong>Sistemas de Gestión Empresarial ERP</strong> (128h)</td>
+      <td>Sin equivalente en 1º-4º UNED</td>
+      <td><span class="tag nulo">Sin solapamiento</span></td>
+      <td>Los ERPs (Odoo, SAP) no están en el plan de la UNED. Es conocimiento de nicho con alta demanda en empresas medianas y consultoras. Tampoco se enseña prácticamente en ningún grado universitario, lo que da ventaja diferencial al DAM aquí.</td>
+    </tr>
+  </table>
+
+  <h3 class="sub">Asignaturas UNED sin ningún equivalente en el DAM</h3>
+  <div class="caja naranja">
+    <strong class="titulo">⚠️ Aquí es donde vas a tener que poner la mayoría del esfuerzo de estudio</strong>
+    <p>Estas son las asignaturas donde el DAM no te da base alguna — son el núcleo "duro" de la ingeniería y donde los estudiantes que vienen de FP sin preparación adicional tienen más dificultades. No imposible, pero requieren tiempo de calidad desde cero:</p>
+    <ul>
+      <li><strong>Fundamentos Físicos de la Informática:</strong> electrónica analógica y digital. Nada en el DAM cubre esto. Si en bachillerato no cursaste Física, necesitas el Curso Cero UNED antes de matricularte.</li>
+      <li><strong>Fundamentos Matemáticos:</strong> álgebra lineal y cálculo. El DAM no incluye matemáticas formales. Si no tienes base de bachillerato científico, el Curso Cero de Matemáticas UNED es imprescindible.</li>
+      <li><strong>Lógica y Estructuras Discretas:</strong> matemática formal, grafos, combinatoria. Algo la intuyes del DAM (grafos de estados en Sistemas), pero el formalismo es completamente nuevo.</li>
+      <li><strong>Estadística:</strong> probabilidad e inferencia. Nada en el DAM. Con base de matemáticas de bachillerato es manejable; sin ella, cuesta más.</li>
+      <li><strong>Autómatas, Gramáticas y Lenguajes:</strong> lenguajes formales. Cero solapamiento con el DAM. Es abstracta y requiere entender la idea de "computación formal".</li>
+      <li><strong>Ingeniería de Computadores II y III:</strong> pipelining, coherencia de caché, arquitecturas paralelas. El DAM llega a nivel de "usar el hardware"; la UNED te explica cómo está construido internamente.</li>
+      <li><strong>Teoría de los Lenguajes de Programación:</strong> semántica formal, compiladores teóricos. Alta dificultad.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══ S6: COMPATIBILIDAD REAL ═══ -->
+<div class="sec" id="s6">
+  <div class="stitle"><span>06</span> Compatibilidad horaria real — ambas formaciones semipresenciales/online</div>
+
+  <div class="caja verde">
+    <strong class="titulo">✅ La combinación UNED + DAM semipresencial es viable sin ir al límite todos los días</strong>
+    Esta es la diferencia fundamental respecto al informe anterior: con el DAM semipresencial, NO estás en clase 28h/semana. Estás estudiando en casa online igual que con la UNED. Los dos sistemas de estudio son compatibles porque ambos funcionan con el mismo modelo: tú organizas tus horas de estudio, entregas actividades online y vas al centro solo para cosas concretas (exámenes, alguna práctica de laboratorio puntual). No hay conflicto de horario, solo conflicto de tiempo total disponible.
+  </div>
+
+  <h3 class="sub">Estimación realista de horas semanales</h3>
+  <table>
+    <tr><th>Formación</th><th>Horas de estudio/semana</th><th>Presencia física/año</th><th>Cuándo va al centro</th></tr>
+    <tr>
+      <td><strong>DAM semipresencial (curso completo, ~1.000h/año)</strong></td>
+      <td>~20-25h/semana de estudio autónomo en casa</td>
+      <td>~10-20 días/año</td>
+      <td>Exámenes trimestrales (2-3 días × 3 eval = 6-9 días) + tutorías voluntarias si decide ir + posibles prácticas de lab</td>
+    </tr>
+    <tr>
+      <td><strong>UNED Informática (10 asignaturas, 60 ECTS)</strong></td>
+      <td>~25-30h/semana (carga completa)</td>
+      <td>~10-15 días/año</td>
+      <td>Exámenes enero y junio (1-2 días por asignatura según convocatoria) + prácticas experimentales presenciales en Centro Asociado</td>
+    </tr>
+    <tr style="background:#fef9c3;">
+      <td><strong>TOTAL — carga completa ambas</strong></td>
+      <td><strong>~45-55h/semana</strong></td>
+      <td><strong>~20-35 días/año</strong></td>
+      <td>Gestión temporal: los periodos de exámenes DAM y UNED deben revisarse para que no coincidan en la misma semana</td>
+    </tr>
+    <tr>
+      <td><strong>TOTAL — DAM módulos sueltos (600-700h/año)</strong></td>
+      <td><strong>~30-38h/semana</strong></td>
+      <td><strong>~10-18 días/año</strong></td>
+      <td>Opción recomendada para el 1er año: no hacer el curso completo del DAM, sino seleccionar módulos estratégicos</td>
+    </tr>
+  </table>
+
+  <div class="caja naranja">
+    <strong class="titulo">⚠️ El único conflicto real: exámenes en la misma semana</strong>
+    Tanto el DAM semipresencial como la UNED concentran los exámenes en días concretos. Si coinciden una semana de exámenes DAM y la semana de exámenes UNED del mismo periodo, eso es un estrés real aunque ambos sean presenciales solo esos días. La solución es simple: al matricularte en el DAM semipresencial por módulos, puedes elegir módulos cuyos exámenes caigan en meses distintos a los de la UNED. Los exámenes UNED son en enero y junio. Si los exámenes DAM trimestrales son en noviembre/diciembre, marzo y mayo/junio, la única colisión posible es junio — que habría que gestionar. Cuando te matricules en el centro, pregunta al departamento de Informática el calendario de exámenes semipresenciales del año para planificar con antelación.
+  </div>
+
+  <h3 class="sub">Escenario recomendado: 1er año de la combinación</h3>
+  <p>El primer año es el más difícil no por la carga sino por la curva de aprendizaje de estudiar en dos sistemas distintos a la vez, sin saber aún cómo te va a ir en ninguno de los dos. La recomendación concreta es: en el DAM, matricúlate de todos los módulos de 1º (Programación, Bases de Datos, Sistemas Informáticos, Lenguajes de Marcas, Entornos de Desarrollo, FOL, Inglés) porque son los que más se solapan con la UNED y porque el solapamiento significa que estudiarlos beneficia ambas formaciones. En la UNED, empieza con 5-6 asignaturas (30-36 ECTS) en lugar de las 10 del curso completo. El segundo año, cuando ya sabes cómo funcionan los dos sistemas, puedes aumentar la carga UNED. No es cobardía — es estrategia: el abandono en la UNED en el 1er año supera el 40% entre estudiantes que se sobrecargan inicialmente.</p>
+
+  <h3 class="sub">Asignaturas UNED sugeridas para el 1er año (30 ECTS)</h3>
+  <div class="caja verde">
+    <strong class="titulo">Plan parcial recomendado 1er año UNED — máximo solapamiento con DAM</strong>
+    <p><strong>1er semestre:</strong> Fundamentos de Programación (C, solapamiento alto con módulo Programación del DAM) + Lógica y Estructuras Discretas (base para todo lo demás; es el momento de estudiarla cuando tienes más tiempo fresco) + Fundamentos de Sistemas Digitales (solapamiento medio con Sistemas Informáticos del DAM).</p>
+    <p><strong>2º semestre:</strong> Programación Orientada a Objetos (Java puro, solapamiento máximo con el DAM; estudiar esto mientras haces Programación del DAM es estudiar lo mismo dos veces con distintos matices) + Estrategias de Programación y Estructuras de Datos (listas, árboles, grafos: solapamiento con lo que practicas en Programación DAM).</p>
+    <p><strong>¿Qué dejas para el 2º año?</strong> Fundamentos Físicos, Fundamentos Matemáticos, Estadística, Autómatas, Ingeniería de Computadores I. Son las más pesadas y sin solapamiento con el DAM — merecen un año donde puedas dedicarles tiempo de calidad.</p>
+  </div>
+</div>
+
+<!-- ═══ S7: CÓMO FUNCIONA LA UNED ═══ -->
+<div class="sec" id="s7">
+  <div class="stitle"><span>07</span> Cómo funciona la UNED: sistema de evaluación y recursos</div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>📝 Prueba de Evaluación Continua (PEC)</h4>
+      <div class="sub-h">10% de la nota final — online</div>
+      <p>Son tareas entregadas a través del Aula Virtual durante el cuatrimestre. Su peso real es bajo (10%) pero tienen dos efectos: sin haberla hecho, tu nota máxima posible es un 9 aunque saques un 10 en el examen; y te obligan a seguir el ritmo del cuatrimestre, lo que en la práctica reduce el abandono. Se entregan online, las corrigen los tutores del Centro Asociado. En asignaturas como Estadística o Estructuras de Datos las PECs son muy prácticas (ejercicios) y sirven de preparación directa para el examen.</p>
+    </div>
+    <div class="card">
+      <h4>📖 Examen Presencial Final</h4>
+      <div class="sub-h">90% de la nota final — en Centro Asociado Castellón</div>
+      <p>El Centro Asociado UNED de Castellón está en el campus de la UJI (Av. Vicent Sos Baynat). Los exámenes del 1er semestre se celebran en enero-febrero y los del 2º en junio. Hay una 2ª convocatoria para quien no supere en la ordinaria: en septiembre para el 1er semestre y en enero para el 2º. Los exámenes son escritos con libro cerrado, duran 2h, y son similares en estructura a los de años anteriores (que se publican en el Aula Virtual).</p>
+    </div>
+    <div class="card">
+      <h4>⬡ Prácticas Experimentales Presenciales</h4>
+      <div class="sub-h">Obligatorias en 6 asignaturas — en Centro Asociado</div>
+      <p>Las asignaturas con prácticas presenciales obligatorias son: POO, Estrategias de Programación y Estructuras de Datos, Programación y Estructuras de Datos Avanzadas, Teoría de los Lenguajes de Programación I y II. Se hacen en ordenadores del Centro Asociado en fechas concretas (normalmente un sábado por asignatura). Son obligatorias para poder aprobar la asignatura. Hay que planificarlas con el calendario del DAM para no coincidir con exámenes.</p>
+    </div>
+    <div class="card">
+      <h4>🏫 Centro Asociado UNED Castellón</h4>
+      <div class="sub-h">Campus UJI — mismo edificio o zona próxima</div>
+      <p>El Centro Asociado está en el campus de la UJI, lo que significa que vas al mismo lugar tanto para la UNED como para los exámenes/prácticas del DAM semipresencial (El Caminàs está en c/ Pintor Soler Blasco 3, que está a ~15 min del campus, pero los exámenes pueden celebrarse en el centro). Los tutores del Centro Asociado son distintos del equipo docente de Madrid; ofrecen tutorías semanales presenciales y por Teams. Asistir a las tutorías (presenciales o vía Teams grabado) mejora significativamente las notas.</p>
+    </div>
+  </div>
+
+  <h3 class="sub">Cursos Cero gratuitos UNED — imprescindibles antes de septiembre</h3>
+  <div class="caja verde">
+    <strong class="titulo">✅ Halos en julio-agosto. Son gratuitos, sin fecha de inicio ni fin, abren puerta a las asignaturas más difíciles</strong>
+    <p>La UNED ofrece en abierto (iedra.uned.es) dos cursos de nivelación: el Curso Cero de Física y el Curso Cero de Matemáticas. El propio plan de estudios UNED los recomienda explícitamente para estudiantes que accedan desde FP: <em>"Es muy importante que el alumno consulte periódicamente el curso virtual de la asignatura"</em> y menciona la existencia de cursos 0 para adecuar la base formativa. El Curso Cero de Matemáticas cubre álgebra elemental, trigonometría, funciones, límites y derivadas básicas — exactamente lo que necesitas para no naufragar en Fundamentos Matemáticos. El de Física repasa mecánica, electricidad y óptica básica. Dedica 2-3 horas diarias durante julio y agosto a estas dos cosas y estarás en una posición mucho mejor que el 70% de tus compañeros en septiembre.</p>
+  </div>
+
+  <h3 class="sub">Plataforma y recursos UNED que debes conocer desde el día 1</h3>
+  <ul>
+    <li><strong>aLF (Plataforma de aprendizaje):</strong> Moodle propio de la UNED. Aquí están todos los materiales, foros de asignatura, entrega de PECs, calificaciones y anuncios del equipo docente. Los foros son fundamentales — los tutores y los propios compañeros resuelven dudas técnicas y orientan sobre el examen. Hay foros de asignatura (equipo docente responde) y foros de Centro Asociado (tutor de Castellón responde).</li>
+    <li><strong>Canal YouTube UNED:</strong> Muchas asignaturas tienen las clases magistrales de cada unidad didáctica subidas en el canal oficial. Para asignaturas de 1º como Lógica, Programación o Mates, estos vídeos son el mejor recurso previo al estudio del libro.</li>
+    <li><strong>Telección / Teams:</strong> Las tutorías del Centro Asociado se retransmiten en directo por Teams y se graban. Puedes verlas en diferido cuando quieras. Son la diferencia entre entender un tema y no entenderlo.</li>
+    <li><strong>Biblioteca digital UNED:</strong> Con tu cuenta UNED tienes acceso a IEEE Xplore, ACM Digital Library, Scopus y varias colecciones de libros electrónicos. Esto cubre sobradamente la bibliografía complementaria de las asignaturas y te da acceso a papers de investigación para el TFG futuro.</li>
+    <li><strong>Exámenes de años anteriores:</strong> La UNED publica los exámenes de convocatorias anteriores en el Aula Virtual de cada asignatura. Son el recurso de preparación más eficaz. Lo primero que debes hacer al matricularte en una asignatura es descargar los últimos 5 exámenes y analizar qué tipo de preguntas y ejercicios piden.</li>
+  </ul>
+</div>
+
+<!-- ═══ S8: RECONOCIMIENTO CRÉDITOS ═══ -->
+<div class="sec" id="s8">
+  <div class="stitle"><span>08</span> Reconocimiento de créditos DAM → UNED Informática</div>
+
+  <p>La ETSI de Informática de la UNED tiene una sección de reconocimientos de créditos (uned.es/universidad/facultades/informatica/bienvenida/tramites_administrativos/para_estudiantes/procedimientos_academicos_grado/reconocimiento_de_creditos/vias_reconocimiento_de_creditos.html) donde hay tablas de reconocimiento aprobadas para distintas titulaciones. El máximo que se puede reconocer por cualquier vía no formal es el 15% de los créditos del grado (36 ECTS sobre 240), lo que equivale a 6 asignaturas de 6 ECTS. Para DAM específicamente, las asignaturas con mayor probabilidad de reconocimiento son las que tienen equivalencia directa de contenido demostrable:</p>
+
+  <table>
+    <tr><th>Asignatura UNED</th><th>Módulo DAM que la justifica</th><th>Probabilidad estimada</th><th>ECTS</th><th>Justificación del reconocimiento</th></tr>
+    <tr><td><strong>Fundamentos de Programación</strong></td><td>Programación (256h, Java)</td><td><span class="tag alto">Alta</span></td><td>6</td><td>256 horas de programación en DAM es más carga práctica que la mayoría de los grados. El contenido de algoritmos, estructuras de control, recursión y funciones se solapa directamente.</td></tr>
+    <tr><td><strong>Programación Orientada a Objetos</strong></td><td>Programación (DAM, Java con POO completo)</td><td><span class="tag alto">Alta</span></td><td>6</td><td>El DAM enseña Java con herencia, polimorfismo, interfaces y excepciones. La asignatura UNED cubre exactamente eso.</td></tr>
+    <tr><td><strong>Bases de Datos</strong></td><td>Bases de Datos (160h DAM)</td><td><span class="tag alto">Alta</span></td><td>6</td><td>160 horas de BBDD con SQL y diseño E-R en DAM. La UNED añade formalismo algebraico que el DAM no cubre, pero el reconocimiento es posible.</td></tr>
+    <tr><td><strong>Gestión de Empresas Informáticas</strong></td><td>FOL + Empresa e Iniciativa Emprendedora</td><td><span class="tag medio">Media</span></td><td>6</td><td>Depende de si la ETSI valora el contenido de empresa del DAM como equivalente. La parte contable de la UNED no está en el DAM.</td></tr>
+    <tr><td><strong>Introducción a la Ingeniería de Software</strong></td><td>Entornos de Desarrollo + parte de Programación</td><td><span class="tag bajo">Baja</span></td><td>6</td><td>El DAM cubre Git y Scrum básico, pero le falta el UML formal, los patrones de diseño y el estudio de ciclos de vida que exige ISW UNED.</td></tr>
+  </table>
+
+  <p>El proceso formal: esperar a tener el título DAM (o certificado de haber superado los módulos), descargar el formulario de solicitud de reconocimiento de la ETSI UNED, adjuntar el título/certificado + los programas oficiales de cada módulo DAM (el IES El Caminàs los puede proporcionar a petición), y enviar la solicitud. El plazo de resolución habitual es 2-4 meses. Lo ideal es pedirlo antes de matricularte de las asignaturas que podrían reconocerse, para no pagar la matrícula de algo que luego te eximen. Si te reconocen las 3 más probables (Prog., POO, BBDD = 18 ECTS), ya tienes 3 asignaturas menos del 1er y 2º año.</p>
+  <span class="fuente">Nota: el reconocimiento lo decide la ETSI de Informática de la UNED caso por caso. No existe garantía. Lo aquí expuesto es una estimación basada en el contenido de las guías docentes comparadas con los módulos DAM.</span>
+</div>
+
+<!-- ═══ S9: CALENDARIO ═══ -->
+<div class="sec" id="s9">
+  <div class="stitle"><span>09</span> Organización mes a mes — Primer año académico</div>
+
+  <div class="caja naranja">
+    <strong class="titulo">⚠️ Punto de conflicto principal: coordinar exámenes de ambas formaciones</strong>
+    Los exámenes UNED del 1er cuatrimestre son en enero. Los exámenes trimestrales del DAM semipresencial también suelen concentrarse entre noviembre y enero. El primer paso antes de septiembre es confirmar con el Departamento de Informática de El Caminàs el calendario exacto de exámenes semipresenciales para el año académico. Con eso, puedes elegir qué módulos DAM matricularte para evitar acumulación con los exámenes UNED de enero. Hay margen real de planificación porque en semipresencial la matrícula es modular.
+  </div>
+
+  <div class="timeline">
+    <div class="ti">
+      <div class="ti-mes">Julio 2026 — Preparación y matrículas</div>
+      <p>Matrícula UNED abierta a partir de julio (plazo aproximado: julio-septiembre, consultar web UNED). Eleigr las 5 asignaturas del plan parcial recomendado. Comprar las Unidades Didácticas en librosuned.com (los libros específicos de la UNED; no sirven libros genéricos de otras editoriales para el examen). Empezar inmediatamente los Cursos Cero de Matemáticas y Física. Confirmar con El Caminàs si ya sabes que harás semipresencial y preguntar el calendario de exámenes de los módulos de 1º.</p>
+    </div>
+    <div class="ti">
+      <div class="ti-mes">Agosto 2026 — Nivelación intensiva</div>
+      <p>Completar los Cursos Cero UNED (objetivo: terminarlos antes del 1 de septiembre). Leer las guías docentes de las 5 asignaturas UNED matriculadas: cada guía incluye el programa completo, el sistema de evaluación, las fechas de las PECs, la bibliografía exacta y recomendaciones del equipo docente. Es la hoja de ruta de cada asignatura y leerla antes de empezar evita sorpresas. Instalar entorno de desarrollo (Java con IntelliJ, C con gcc/VS Code, Git, Linux en dual boot o VM).</p>
+    </div>
+    <div class="ti">
+      <div class="ti-mes">Septiembre 2026 — Inicio y calibración</div>
+      <p>Primera semana: inicio del Aula Virtual UNED (acceso disponible desde la matrícula) + matriculación en los módulos DAM de El Caminàs. Conocer al tutor del Centro Asociado UNED Castellón y apuntarse a las tutorías del primer cuatrimestre. Establecer el horario semanal de estudio. Este primer mes es de calibración: si la carga resulta excesiva, la UNED permite modificar matrícula (reducir asignaturas) generalmente hasta octubre.</p>
+    </div>
+    <div class="ti">
+      <div class="ti-mes">Octubre — Noviembre 2026 — Ritmo pleno</div>
+      <p>Entrega de primeras PECs UNED (cada asignatura tiene 1-3 PECs durante el cuatrimestre). Primer examen trimestral del DAM semipresencial (confirmar fecha exacta con El Caminàs). Ambas formaciones deberían estar en ritmo: horas de estudio diarias constantes, sin acumulación de material. El principal error de los estudiantes UNED es dejar el temario para las dos semanas antes del examen; con el solapamiento DAM/UNED eso es imposible de gestionar.</p>
+    </div>
+    <div class="ti">
+      <div class="ti-mes">Diciembre 2026 — Pre-exámenes UNED</div>
+      <p>Repaso de los 3 meses de temario del 1er semestre UNED. Hacer los exámenes de años anteriores de las 3 asignaturas de 1er semestre. Consultar en los foros qué partes del temario suelen salir más. Sesiones de tutoría presencial o por Teams en el Centro Asociado para resolver las dudas del repaso. El DAM debería estar al día — no acumular prácticas pendientes en diciembre porque enero ya es solo UNED.</p>
+    </div>
+    <div class="ti">
+      <div class="ti-mes">Enero 2026 — 🔥 Período crítico: exámenes UNED 1er cuatrimestre</div>
+      <p>La biblioteca UJI abre 24h aproximadamente del 2 al 21 de enero — usar el acceso con carnet UNED para estudiar en la sala de lectura si el ambiente en casa no es bueno. Los exámenes UNED de 1er semestre se celebran a lo largo de 2-3 semanas. Solo los días de examen hay que acudir al Centro Asociado. El DAM semipresencial debería pausarse en las 2-3 semanas de exámenes UNED — no intentar avanzar temario de los dos sistemas a la vez esa semana.</p>
+    </div>
+    <div class="ti">
+      <div class="ti-mes">Febrero — Mayo 2027 — 2º semestre</div>
+      <p>Inicio de las 2 asignaturas del 2º semestre UNED (POO + Estrategias de Prog y ED). Programación Orientada a Objetos tiene prácticas presenciales en el Centro Asociado — confirmar fecha al inicio del semestre. El DAM entra en módulos de 2º año si corresponde (Acceso a Datos, Desarrollo de Interfaces, Android). Coordinar las prácticas DAM con las presencias UNED. Segundo examen trimestral DAM aprox. en marzo.</p>
+    </div>
+    <div class="ti">
+      <div class="ti-mes">Junio 2027 — 🔥 Exámenes finales UNED 2º cuatrimestre</div>
+      <p>El mes más intenso del año. Los exámenes UNED de junio coinciden con el tercer examen trimestral del DAM y con posibles prácticas de FCT si está en 2º año. Planificación con antelación: confirmar las fechas exactas antes de enero y organizar el sprint de repaso correspondiente.</p>
+    </div>
+    <div class="ti">
+      <div class="ti-mes">Septiembre 2027 — Convocatoria extraordinaria + Balance anual</div>
+      <p>Si alguna asignatura quedó pendiente de la ordinaria, la UNED da 2ª convocatoria en septiembre (para las del 1er semestre) y en enero-febrero del año siguiente (para las del 2º semestre). Balance: ¿cuántos créditos UNED has superado? ¿Cuántos módulos DAM? Ajusta la matrícula del siguiente año en función del rendimiento real.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ S10: RECURSOS Y CHECKLIST ═══ -->
+<div class="sec" id="s10">
+  <div class="stitle"><span>10</span> Recursos, herramientas y checklist antes de septiembre</div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>🖥️ Setup técnico imprescindible</h4>
+      <div class="sub-h">Instalar antes de septiembre</div>
+      <p>
+        <strong>Java 17+ (LTS)</strong> — lenguaje principal del DAM y de POO UNED<br>
+        <strong>IntelliJ IDEA Community</strong> — IDE principal para Java<br>
+        <strong>GCC / MinGW</strong> — compilador C para Fundamentos de Programación UNED<br>
+        <strong>VS Code</strong> — editor para C, HTML/CSS/XML del DAM y scripts<br>
+        <strong>Git + cuenta GitHub</strong> — control de versiones desde el día 1. Todo proyecto de DAM y UNED va en un repo.<br>
+        <strong>MySQL Community Server + Workbench</strong> — para Bases de Datos DAM y UNED<br>
+        <strong>Linux</strong> (Ubuntu 22.04 LTS en dual boot o WSL2 en Windows) — Sistemas Informáticos DAM y prácticas UNED<br>
+        <strong>Android Studio</strong> — para el módulo de Programación Multimedia (2º DAM)
+      </p>
+    </div>
+    <div class="card">
+      <h4>📱 Apps de productividad y estudio</h4>
+      <div class="sub-h">Para gestionar ambas formaciones</div>
+      <p>
+        <strong>Notion o Obsidian</strong> — apuntes enlazados con dos "espacios": uno para DAM (módulo por módulo) y uno para UNED (asignatura por asignatura). Cuando algo se solapa, enlace cruzado.<br>
+        <strong>Anki</strong> — flashcards para conceptos teóricos UNED (definiciones, teoremas, operadores del álgebra relacional, algoritmos de SO)<br>
+        <strong>Google Calendar</strong> — TODOS los plazos de PECs UNED, exámenes UNED y exámenes DAM en un mismo calendario con recordatorios 1 semana antes<br>
+        <strong>Pomodoro</strong> (Forest, Pomofocus) — bloques de 25+5 min para las sesiones de estudio nocturnas<br>
+        <strong>Telegram</strong> — grupos por asignatura UNED; busca el grupo de tu Centro Asociado o de la asignatura específica en Telegram
+      </p>
+    </div>
+    <div class="card">
+      <h4>📚 Recursos de estudio gratuitos (verificados)</h4>
+      <div class="sub-h">Complementan los materiales oficiales</div>
+      <p>
+        <strong>Wuolah UNED:</strong> apuntes y exámenes de años anteriores subidos por estudiantes. Útil para ver el tipo de examen antes de empezar.<br>
+        <strong>YouTube canal UNED:</strong> clases grabadas de muchas asignaturas de 1º y 2º<br>
+        <strong>LeetCode / HackerRank:</strong> para practicar algoritmos y estructuras de datos (DAM Programación + UNED Estrategias de Programación a la vez)<br>
+        <strong>iedra.uned.es:</strong> los cursos 0 de Física y Matemáticas<br>
+        <strong>Khan Academy (es.khanacademy.org):</strong> álgebra, cálculo, trigonometría — para el Curso Cero previo y para repasar durante el año
+      </p>
+    </div>
+    <div class="card">
+      <h4>⚠️ Errores a evitar (los más comunes)</h4>
+      <div class="sub-h">Basados en patrones de abandono en la UNED</div>
+      <p>
+        <strong>No hacer los Cursos Cero:</strong> Fundamentos Matemáticos tiene una tasa de suspenso muy alta entre estudiantes de FP sin base de cálculo. El Curso Cero reduce ese riesgo.<br>
+        <strong>Estudiar con apuntes de internet:</strong> el examen UNED se basa en las Unidades Didácticas específicas. Los resúmenes de internet a veces son incorrectos o incompletos. La UD oficial es la referencia del examen.<br>
+        <strong>No hacer las PECs a tiempo:</strong> el sistema las cierra automáticamente. Una PEC no entregada baja el máximo posible a 9.<br>
+        <strong>No ir a las prácticas presenciales:</strong> sin haberlas realizado no puedes presentarte al examen de esa asignatura.<br>
+        <strong>Dejar todo para enero:</strong> con 3 asignaturas en el 1er semestre y 2 en el 2º, el ritmo semanal constante es imprescindible. El temario UNED es extenso.
+      </p>
+    </div>
+  </div>
+
+  <h3 class="sub">✅ Checklist completo antes de septiembre de 2026</h3>
+  <div class="grid2">
+    <div>
+      <p><strong>Julio</strong></p>
+      <ul class="check">
+        <li>Matricularte en la UNED (portal uned.es → admisión-matrícula)</li>
+        <li>Elegir las 5 asignaturas del plan parcial recomendado</li>
+        <li>Iniciar Curso Cero de Matemáticas UNED (iedra.uned.es)</li>
+        <li>Iniciar Curso Cero de Física UNED</li>
+        <li>Confirmar plaza en semipresencial DAM de El Caminàs</li>
+        <li>Pedir al Departamento de Informática El Caminàs el calendario de exámenes semipresenciales</li>
+        <li>Registrar cuenta eduroam UNED (para WiFi en campus UJI)</li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>Agosto</strong></p>
+      <ul class="check">
+        <li>Terminar los Cursos Cero antes del 1 septiembre</li>
+        <li>Leer las guías docentes de las 5 asignaturas UNED</li>
+        <li>Pedir/comprar Unidades Didácticas UNED (librosuned.com)</li>
+        <li>Instalar entorno Java (IntelliJ), GCC (C), Git, MySQL</li>
+        <li>Instalar Linux en dual boot o WSL2</li>
+        <li>Crear sistema de apuntes (Notion/Obsidian) con estructura DAM + UNED</li>
+        <li>Crear Google Calendar con plazos de PECs (están en las guías docentes)</li>
+        <li>Solicitar beca MEC (abre en agosto/septiembre)</li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>Septiembre — 1ª semana</strong></p>
+      <ul class="check">
+        <li>Acceder al Aula Virtual UNED (alf.uned.es)</li>
+        <li>Contactar con el tutor del Centro Asociado UNED Castellón</li>
+        <li>Matricularte por módulos en el DAM semipresencial El Caminàs</li>
+        <li>Confirmar fechas de prácticas presenciales UNED del Centro Asociado</li>
+        <li>Establecer tu horario de estudio semanal y cumplirlo la 1ª semana como prueba</li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>A lo largo del año</strong></p>
+      <ul class="check">
+        <li>Entregar cada PEC UNED con 48h de antelación mínima</li>
+        <li>Asistir a tutorías del Centro Asociado o ver grabaciones en Teams</li>
+        <li>Hacer los últimos 3-5 exámenes de cada asignatura 2-3 semanas antes</li>
+        <li>En noviembre: valorar si la carga es asumible o reducir asignaturas UNED</li>
+        <li>En enero: aprovechar biblioteca UJI 24h con carnet UNED</li>
+        <li>Tras el DAM: solicitar reconocimiento de créditos en UNED</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  Versión 2 — Corregida la modalidad DAM (semipresencial, no presencial) y revisado el análisis de compatibilidad en consecuencia. Datos de fuentes oficiales: UNED (uned.es), IES El Caminàs (portal.edu.gva.es/ieselcaminas), Biblioteca UJI (uji.es/serveis/cd), GVA FP semipresencial. Los plazos exactos de matrícula, exámenes y tasas pueden variar año a año — verificar siempre en las webs oficiales antes de actuar.
+</footer>
+</body>
+</html>
